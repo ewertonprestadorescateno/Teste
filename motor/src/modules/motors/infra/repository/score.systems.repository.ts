@@ -290,10 +290,15 @@ export class ScoreSystemsRepository extends BaseRepository{
                        }     
 
                        findpagination(relations: any,type:string,page:number) {
+                        console.log(relations)
+                        console.log(type)
+                        console.log(page)
 
                         let relationObject;
-                        let skipPage = page - 1;
-                        skipPage = skipPage * 10;
+                        let skipPage = Math.abs(page - 2);
+                        console.log(skipPage)
+                        skipPage = skipPage * 20;
+                        console.log(skipPage)
                         let initialPage = 10;                   
                   
                         relationObject = JSON.parse(relations);
@@ -302,7 +307,9 @@ export class ScoreSystemsRepository extends BaseRepository{
     
                         let dataemissaoIni = new Date(relationObject.where.dataemissao);
                         let data = new Date(relationObject.where.dataemissao)
-                        let dataemissaoFin:Date = new Date(data.setDate(data.getDate()+1));                 
+                        let dataemissaoFin:Date = new Date(data.setDate(data.getDate()+20));
+                        console.log(dataemissaoIni)
+                        console.log(dataemissaoFin)
                       
                         let queryOr: any[] = [
                           {
@@ -490,7 +497,7 @@ export class ScoreSystemsRepository extends BaseRepository{
                          ],                  
                         }
                       );
-    
+                      console.log(result)
                         
                         return result                  
                       }                 

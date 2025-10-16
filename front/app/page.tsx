@@ -1,9 +1,18 @@
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
-
 import Image from 'next/image';
+import { redirect } from 'next/navigation';
+import { isAuthenticated } from '@/app/services/orders/actions';
 
-export default function Page() {
+export default async function Page() {
+  // Verificar se o usuário já está autenticado
+  const authenticated = await isAuthenticated();
+  
+  // Se autenticado, redirecionar para o dashboard
+  if (authenticated) {
+    redirect('/dashboard/orders');
+  }
+
   return (
     <main className="flex min-h-screen flex-col p-4 "  >    
        <div className="flex justify-center flex-col m-auto h-screen">

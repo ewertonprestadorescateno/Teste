@@ -3,7 +3,9 @@
 import axios from "axios";
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
 import { CitiesBack, StatesBack } from "../definitions";
+import { fetchAutorize } from "@/app/services/orders/order.system.service";
 
 
 
@@ -135,13 +137,77 @@ export async function updateInvoice(
   export async function auth(
        user: any,
       pws: any,
+      redirectTo: string = '/dashboard/orders'
     ){
-       
-      revalidatePath('/dashboard/orders'); 
-      redirect('/dashboard/orders');   
- }      
+      try {
+        const auth = await fetchAutorize(user,pws)
 
-    
-   
-   
-    
+        if(auth && auth.accessToken){
+          // Buscar perfil do usuário para obter o username
+          try {
+            const profileResponse = await axios.post('http://catia.cateno.com.br:3001/auth/profile', {}, {
+              headers: {
+                Authorization: `Bearer ${auth.accessToken}`,
+              },
+            });
+            
+            // Salvar username em cookie também para acesso no servidor
+            if (profileResponse.data.username) {
+              const cookieStore = cookies()
+              cookieStore.set('username', profileResponse.data.username, {
+                httpOnly: false, // Permitir acesso no cliente para localStorage
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'strict',
+                maxAge: 60 * 60 * 24 * 7, // 7 dias
+              })
+            }
+          } catch (profileError) {
+            console.warn('Erro ao buscar perfil do usuário:', profileError)
+          }
+
+          // Salvar token em cookie para persistir entre sessões
+          const cookieStore = cookies()
+          cookieStore.set('auth-token', auth.accessToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'strict',
+            maxAge: 60 * 60 * 24 * 7, // 7 dias
+          })
+          
+          revalidatePath(redirectTo); 
+          redirect(redirectTo);   
+        } else {
+          return "error"
+        }
+      } catch (error) {
+        console.error('Erro na autenticação:', error)
+        return "error"
+      }
+}
+
+// Função para verificar se o usuário está autenticado
+export async function isAuthenticated() {
+  const cookieStore = cookies()
+  const token = cookieStore.get('auth-token')?.value
+  return !!token
+}
+
+// Função para fazer logout
+export async function logout() {
+  const cookieStore = cookies()
+  cookieStore.delete('auth-token')
+  cookieStore.delete('username')
+  revalidatePath('/login')
+  redirect('/login')
+}
+
+/*
+      if (user == "ewerton" && pws == "123456"){
+        const auth = await fetchAutorize(user,pws)
+        revalidatePath('/dashboard/orders'); 
+        redirect('/dashboard/orders');   
+      }else{
+        return "error"
+      }
+       
+     */      

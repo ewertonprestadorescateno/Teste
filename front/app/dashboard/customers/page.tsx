@@ -3,7 +3,8 @@ import Table from '@/app/ui/customers/table';
 import { lusitana } from '@/app/ui/fonts';
 import { InvoicesTableSkeleton } from '@/app/ui/skeletons';
 import { Suspense } from 'react';
-import {fetchInvoicesPagesUser } from '@/app/services/orders/order.system.service';import Pagination from '@/app/ui/orders/pagination';
+import {fetchInvoicesPagesUser } from '@/app/services/orders/order.system.service';
+import Pagination from '@/app/ui/orders/pagination';
  '@/app/services/orders/order.system.service';
 
 
