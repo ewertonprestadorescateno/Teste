@@ -1,0 +1,373 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ATIVIDADES {
+  id Int @id @default(autoincrement())
+  codigo String @unique
+  atividade String?
+  score String?
+  racional String?
+  createdAt       DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}
+
+model MUNICIPIOSBIFRONTEIRA{
+  id Int @id @default(autoincrement())
+	cep String @unique
+	bairro String?
+	municipio String?
+	estado String?
+	paises String?
+	strcep String?
+	numbercep BigInt?
+    createdAt       DateTime? @default(now())
+    updatedAt     DateTime? @updatedAt
+}
+
+model MUNICIPIOSFRONTEIRA{
+  id Int @id @default(autoincrement())
+	cep String @unique
+	bairro String?
+	municipio String?
+	estado String?
+	paises String?
+	strcep String?
+  createdAt       DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}
+
+model NACIONALIDADES {
+  id Int @id @default(autoincrement())
+	nacionalidade String @unique
+	score String
+	racional String?
+  createdAt       DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}
+
+model PROFISSOES {
+  id Int @id @default(autoincrement())
+	profissao String @unique
+	score String
+	racional String?
+	strcep String?
+  createdAt       DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}
+
+model REGIOESAEROPORTOS {
+  id Int @id @default(autoincrement())
+	cep String @unique
+	bairro String?
+	municipio String?
+	estado String?
+	cod String?
+	aeroporto String?
+	idaeroporto String?
+	strcep String?
+  createdAt       DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}
+
+model REGIOESFAVELAS {
+  id Int @id @default(autoincrement())
+	cep String
+	bairro String?
+	municipio String?
+	estado String?
+	nome String?
+	google String?
+	strcep String?
+  createdAt       DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}
+
+model REGIOESPORTOS {
+  id Int @id @default(autoincrement())
+	cep String @unique
+	bairro String?
+	municipio String?
+	estado String?
+	cod String?
+	nomeportos String?
+	strcep String?
+  createdAt       DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}
+
+model REGIOESRODOVIARIAS {
+  id Int @id @default(autoincrement())
+	cep String? 
+	bairro String?
+	municipio String?
+	estado String?
+	rodoviaria String?
+	google String?
+	strcep String?
+  createdAt       DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}
+
+model RESTRICOESCORREIOS {
+  id Int @id @default(autoincrement())
+	cepinicial String @unique
+	cepfinal String @unique
+	estado String?
+	entregadomiciliar String?
+	entregainterna String?
+	strcepini String?
+	strcepfim String?
+  createdAt       DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}
+
+model EMS_CRT_APP {
+    id Int @id @default(autoincrement())
+	cartao String
+	mci String?
+	nrcontacartao String?
+	dtemissaoplastico String?
+    idade String?
+	limiteconta String?
+	cep String?
+	cepanterior String?
+	cidadeatual String?
+	cidadeanterior String?
+	bairro String?
+	logradouro String?	
+	municipiosbi String?
+	municipios String?
+	uf String?
+	regioesaeroportos String?
+    regioesportos String?
+	regioesrodoviarias String?
+	regioesfavelas String?	
+	regioescorreios String?
+	atividade String?
+	total String?
+	motivopedido String?
+	entrega String?
+	dias_entre_alteracao_endereco_ativacao String?
+	dias_entre_emissao_ativacao String?
+	alteracao_endereco_emissao_plastico String?
+	dtprocessamento DateTime?
+	cdrestricao String?
+	dsrestricao String?
+	uf_anterior String?
+	data_ativacao DateTime?
+	descricao_modalidade String?
+	canal_solicitacao String?
+	canal_entrada String?
+	createdBy  DateTime? @default(now())
+	createdAt  DateTime? @default(now())  
+}
+
+
+
+model EMS_CRT_INCLUSAO_ADICIONAL {
+   	id Int @id @default(autoincrement())
+	cartao String
+	mci String?
+	nrcontacartao String?
+	dtemissaoplastico String?
+    idade String?
+	limiteconta String?
+	cep String?
+	cepanterior String?
+	cidadeatual String?
+	cidadeanterior String?
+	bairro String?
+	logradouro String?	
+	municipiosbi String?
+	municipios String?
+	uf String?
+	regioesaeroportos String?
+    regioesportos String?
+	regioesrodoviarias String?
+	regioesfavelas String?	
+	regioescorreios String?
+	atividade String?
+	total String?
+	motivopedido String?
+	entrega String?
+	dias_entre_alteracao_endereco_ativacao String?
+	dias_entre_emissao_ativacao String?
+	alteracao_endereco_emissao_plastico String?
+	dtprocessamento DateTime?
+	cdrestricao String?
+	dsrestricao String?
+	uf_anterior String?
+	data_ativacao DateTime?
+	descricao_modalidade String?
+	canal_solicitacao String?
+	canal_entrada String?
+	createdBy  DateTime? @default(now())
+	createdAt  DateTime? @default(now()) 	
+}
+
+model INCLUSAO_CONTA_CARTAO {
+    id Int @id @default(autoincrement())
+	cartao String
+	mci String?
+	nrcontacartao String?
+	dtemissaoplastico String?
+    idade String?
+	limiteconta String?
+	cep String?
+	cepanterior String?
+	cidadeatual String?
+	cidadeanterior String?
+	bairro String?
+	logradouro String?	
+	municipiosbi String?
+	municipios String?
+	uf String?
+	regioesaeroportos String?
+    regioesportos String?
+	regioesrodoviarias String?
+	regioesfavelas String?	
+	regioescorreios String?
+	atividade String?
+	total String?
+	motivopedido String?
+	entrega String?
+	dias_entre_alteracao_endereco_ativacao String?
+	dias_entre_emissao_ativacao String?
+	alteracao_endereco_emissao_plastico String?
+	dtprocessamento DateTime?
+	cdrestricao String?
+	dsrestricao String?
+	uf_anterior String?
+	data_ativacao DateTime?
+	descricao_modalidade String?
+	canal_solicitacao String?
+	canal_entrada String?
+	createdBy  DateTime? @default(now())
+	createdAt  DateTime? @default(now()) 
+
+}
+
+
+model EMS_CRT_UPGRADE {
+    id Int @id @default(autoincrement())
+	cartao String
+	mci String?
+	nrcontacartao String?
+	dtemissaoplastico String?
+    idade String?
+	limiteconta String?
+	cep String?
+	cepanterior String?
+	cidadeatual String?
+	cidadeanterior String?
+	bairro String?
+	logradouro String?	
+	municipiosbi String?
+	municipios String?
+	uf String?
+	regioesaeroportos String?
+    regioesportos String?
+	regioesrodoviarias String?
+	regioesfavelas String?	
+	regioescorreios String?
+	atividade String?
+	total String?
+	motivopedido String?
+	entrega String?
+	dias_entre_alteracao_endereco_ativacao String?
+	dias_entre_emissao_ativacao String?
+	alteracao_endereco_emissao_plastico String?
+	dtprocessamento DateTime?
+	cdrestricao String?
+	dsrestricao String?
+	uf_anterior String?
+	data_ativacao DateTime?
+	descricao_modalidade String?
+	canal_solicitacao String?
+	canal_entrada String?
+	createdBy  DateTime? @default(now())
+	createdAt  DateTime? @default(now())  
+}
+
+model invoices {
+    id Int @id @default(autoincrement())
+    customer_id String
+    amount Int
+    status String?
+    date DateTime? @default(now())
+}
+
+model score_sistema {
+    id Int @id @default(autoincrement())
+    cartao String
+	nrcontacartao String
+	mci String
+	cep String?
+	cepanterior String?
+	cidadeatual String?
+	cidadeanterior String?
+	bairro String?
+	logradouro String?	
+	dataemissao String?	
+	uf String?
+	uf_anterior String?
+	tipoarquivo String	
+	regioesfavelas String?	
+	regioescorreios String?
+	total Int?
+	status String?
+	parametrizado String?	
+	idade Int?
+	limiteconta Int?
+	createdBy  String?
+	createdAt  DateTime? @default(now()) 
+	dtprocessamento  DateTime?	
+	motivopedido String?
+	entrega String?
+	data_ativacao DateTime?
+	descricao_modalidade String?
+	canal_solicitacao String?
+	canal_entrada String?
+	alteracao_endereco_emissao_plastico Int?
+}
+model User {
+  id    Int     @id @default(autoincrement())
+  email String  @unique
+  name  String?
+  pass  String?
+  createdBy  DateTime? @default(now())
+  createdAt  DateTime? @default(now()) 
+}
+
+model cidades_lista_negra {
+  id    Int     @id @default(autoincrement())
+  cidade String  @unique
+  createdBy  String?
+  createdAt  DateTime? @default(now()) 
+}
+
+model loggin {
+  id    Int     @id @default(autoincrement())
+  user  String
+  email	String
+  token String
+  pageCode Int
+  processName String
+  logged Boolean
+  accessAt  DateTime? @default(now())
+  accessEnd  DateTime? @default(now()) 
+}
+
+

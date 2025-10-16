@@ -1,0 +1,38 @@
+import Pagination from '@/app/ui/orders/pagination';
+import Search from '@/app/ui/search';
+import Table from '@/app/ui/geo/lastgeo';
+import { fetchFilteredGeo } from '@/app/services/orders/order.system.service';
+
+
+import { lusitana } from '@/app/ui/fonts';
+import { InvoicesTableSkeleton } from '@/app/ui/skeletons';
+import { Suspense } from 'react';
+
+export default async function Page({
+  searchParams,
+}: {
+  searchParams?: {
+    query?: string;
+    page?: string;
+  };
+}) {
+  const query = searchParams?.query || '';
+  const currentPage = Number(searchParams?.page) || 1;
+  const totalPages = await fetchFilteredGeo(query,currentPage);
+
+  return (
+    <div className="w-full">
+      <div className="flex w-full items-center justify-between">
+        <h1 className={`${lusitana.className} text-2xl`}>Busca por CEP no Google (166.766 disponivéis)! </h1>
+      </div>
+      <div className="mt-4 flex items-center justify-between gap-2 md:mt-8">
+       <Search placeholder="Procurar cartão" />
+      
+      </div>
+       <Suspense key={query + currentPage} fallback={<InvoicesTableSkeleton />}>
+        <Table query={query} currentPage={currentPage} />
+      </Suspense>
+     
+    </div>
+  );
+}

@@ -1,0 +1,147 @@
+'use server';
+
+import axios from "axios";
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { CitiesBack, StatesBack } from "../definitions";
+
+
+
+export async function createInvoice(formData: FormData) {
+
+  
+    // se precisar de multiplos campos no select(verificar)
+    //const rawFormData = Object.fromEntries(formData.entries())
+    const rawFormData = {
+        id: formData.get('id'),
+        cartao: formData.get('cartao'),        
+        amount: formData.get('amount'),
+        status: formData.get('status'),
+        pendente: formData.get('pendente'),
+      };
+
+      const validationStatusToAnalyse = async (id: string): Promise<any> =>
+        axios.put(`http://localhost:3001/scoresystems/teste/${id}`, {
+          fields: rawFormData,
+        });      
+        validationStatusToAnalyse(typeof rawFormData.id) 
+        revalidatePath('/dashboard/orders'); 
+        redirect('/dashboard/orders'); 
+}
+
+
+
+export async function updateInvoice(
+  idOrder: string,
+  formData: FormData,
+) {
+  
+  const rawFormData = {
+    id: formData.get('id'),
+    cartao: formData.get('cartao'),
+    mci: formData.get('mci'),
+    conta: formData.get('conta'),
+   // data: formData.get('data'),
+    favelas: formData.get('favelas'),
+    correios: formData.get('correios'),   
+    aeroportos: formData.get('aeroportos'),
+    portos: formData.get('portos'),
+    rodoviarias: formData.get('rodoviarias'),
+    fronteiras: formData.get('fronteiras'),
+    atividades:formData.get('atividades'),
+    idade: formData.get('idade'),
+    saldo: formData.get('saldo'),
+    status:formData.get('status'),
+    total:formData.get('total'),
+    tipo:"include",    
+    alteracao_endereco_emissao_plastico:formData.get('alteracao_endereco_emissao_plastico'),
+    limiteconta:Number(formData.get('limiteconta')),
+    canal_solicitacao:formData.get('canal_solicitacao'),
+    cepanterior:formData.get('cepanterior'),
+    cep:formData.get('cep'),
+    cidadeanterior:formData.get('cidadeanterior'),
+    cidadeatual:formData.get('cidadeatual'),
+    descricao_modalidade:formData.get('descricao_modalidade'),
+    dtprocessamento:formData.get('dtprocessamento'),
+    logradouro:formData.get('logradouro'),
+    motivopedido:formData.get('motivopedido'),  
+    uf_anterior:formData.get('uf_anterior'),
+    uf:formData.get('uf'),
+    dataemissao:formData.get('dataemissao'),
+    canal_entrada:formData.get('canal_entrada'),
+    entrega:formData.get('entrega'),
+    logado:formData.get('logado')
+    
+  };
+ 
+   const updateScore = async (id: string): Promise<any> =>
+    axios.put(`http://localhost:3001/scoresystems/${id}`, {
+      fields: rawFormData,
+    });
+    updateScore(typeof idOrder) 
+    revalidatePath('/dashboard/orders'); 
+    redirect('/dashboard/orders'); 
+ 
+    }    
+    export const deleteScore = async (id: string): Promise<any> => {
+      
+      return axios.get(`http://localhost:3001/scoresystems/delete/12`);
+    };
+
+   export async function filterStateCity(state: any):Promise<any> {
+
+  const statesCities = axios.get(`http://localhost:3001/scoresystems/statecity?name=${state}`)
+    .then((response: any) => {    
+      const ret:CitiesBack = response.data 
+       
+      return ret;
+    })     
+    return statesCities
+    }
+
+  export async function getCities():Promise<CitiesBack> {
+   
+      const cities = axios.get(`http://localhost:3001/scoresystems/cities`)
+        .then((response: any) => {    
+          const ret:CitiesBack = response.data 
+           
+          return ret;
+        })     
+        return cities
+        }
+
+  export async function getStates():Promise<any> {
+   
+          const statesCities = axios.get(`http://localhost:3001/scoresystems/uf`)
+            .then((response: any) => {    
+              const ret = response.data 
+               
+              return ret;
+            })     
+            return statesCities
+            }
+
+            export async function getDistricts(dist:string):Promise<any> {
+   
+              const statesCities = axios.get(`http://localhost:3001/scoresystems/districts?name=${dist}`)
+                .then((response: any) => {    
+                  const ret = response.data 
+                   
+                  return ret;
+                })     
+                return statesCities
+                }
+  
+  export async function auth(
+       user: any,
+      pws: any,
+    ){
+       
+      revalidatePath('/dashboard/orders'); 
+      redirect('/dashboard/orders');   
+ }      
+
+    
+   
+   
+    

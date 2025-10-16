@@ -1,0 +1,28 @@
+[Unit]
+Description=Microsoft Defender Netfilter Platform
+After=network.target local-fs.target
+Requires=mde_netfilter.socket
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/microsoft/mde_netfilter/sbin/
+Environment=LD_LIBRARY_PATH=/opt/microsoft/mde_netfilter/lib/
+ExecStart=/opt/microsoft/mde_netfilter/sbin/mde_netfilter
+NotifyAccess=main
+LimitCORE=infinity
+KillMode=process
+
+# Restart on non-successful exits.
+Restart=on-failure
+
+# Don't restart if we've restarted more than 3 times in 2 minutes.
+StartLimitInterval=120
+StartLimitBurst=3
+
+# Security and Hardening parameters
+PrivateTmp=true
+NoNewPrivileges=true
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
