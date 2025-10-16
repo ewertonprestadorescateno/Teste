@@ -217,12 +217,16 @@ export class ScoreSystemsRepository extends BaseRepository{
                     
                     let dateini = new Date(format(ini,"yyyy-MM-dd"))
                     let datefin = new Date(format(end,"yyyy-MM-dd"))    
-
+                    /*
                     const total = await 
                     this.prismaInvoiceRepository.$queryRaw`select distinct(uf) from score_sistema
                     WHERE dtprocessamento >= ${dateini}
                       AND dtprocessamento < ${datefin}
-                      order by uf; `
+                      order by uf; `*/
+
+                    const total = await
+                    this.prismaInvoiceRepository.$queryRaw`select distinct(uf) from score_sistema order by uf; `
+
                       return total         
             
                     }   
@@ -236,11 +240,15 @@ export class ScoreSystemsRepository extends BaseRepository{
                     let dateini = new Date(format(ini,"yyyy-MM-dd"))
                     let datefin = new Date(format(end,"yyyy-MM-dd"))   
 
-                      const total = await 
+                      /*const total = await 
                       this.prismaInvoiceRepository.$queryRaw`select distinct(cidadeatual) from score_sistema
                       WHERE dtprocessamento >= ${dateini}
                       AND dtprocessamento < ${datefin}
-                      order by cidadeatual;`
+                      order by cidadeatual;`*/
+                      const total = await 
+                      this.prismaInvoiceRepository.$queryRaw`select distinct(cidadeatual) from score_sistema order by cidadeatual;`
+
+
                       return total     
                       }   
 
@@ -255,11 +263,16 @@ export class ScoreSystemsRepository extends BaseRepository{
                         let dateini = new Date(format(ini,"yyyy-MM-dd"))
                         let datefin = new Date(format(end,"yyyy-MM-dd"))  
 
-                        const total = await 
+                        /*const total = await 
                         this.prismaInvoiceRepository.$queryRaw`select distinct(cidadeatual) from score_sistema
                          WHERE dtprocessamento >= ${dateini}
                       AND dtprocessamento < ${datefin}
                         AND uf = ${uf}
+                        order by cidadeatual;`*/
+
+                      const total = await 
+                        this.prismaInvoiceRepository.$queryRaw`select distinct(cidadeatual) from score_sistema
+                         WHERE  uf = ${uf}
                         order by cidadeatual;`
                           return total     
                         }
@@ -272,10 +285,15 @@ export class ScoreSystemsRepository extends BaseRepository{
                           let dateini = new Date(format(ini,"yyyy-MM-dd"))
                           let datefin = new Date(format(end,"yyyy-MM-dd"))   
                                
-                          const total = await 
+                          /*const total = await 
                           this.prismaInvoiceRepository.$queryRaw`select bairro from score_sistema
                           WHERE dtprocessamento >= ${dateini}
                           AND dtprocessamento < ${datefin}
+                          AND RTRIM(cidadeatual) = ${city}`*/
+
+
+                          const total = await 
+                          this.prismaInvoiceRepository.$queryRaw`select bairro from score_sistema
                           AND RTRIM(cidadeatual) = ${city}`
                             return total     
                           }   
@@ -289,7 +307,7 @@ export class ScoreSystemsRepository extends BaseRepository{
                        return total     
                        }     
 
-                       findpagination(relations: any,type:string,page:number) {
+                      findpagination(relations: any,type:string,page:number) {
                         console.log(relations)
                         console.log(type)
                         console.log(page)
@@ -479,8 +497,8 @@ export class ScoreSystemsRepository extends BaseRepository{
                         ];
                       } 
 
-                      console.log(queryOr)
-                      const result =this.prisma.score_sistema.findMany({              
+                 
+                      const result = this.prisma.score_sistema.findMany({              
                         take:initialPage, 
                         skip:skipPage,                  
     
@@ -497,8 +515,7 @@ export class ScoreSystemsRepository extends BaseRepository{
                          ],                  
                         }
                       );
-                      console.log(result)
-                        
+                   
                         return result                  
                       }                 
 
@@ -507,7 +524,9 @@ export class ScoreSystemsRepository extends BaseRepository{
 
                     let end = new Date();
                     let ini = new Date();
-                    ini.setDate(ini.getDate()-1)  
+                    ini.setDate(ini.getDate()-1) 
+                    console.log(end)
+                    console.log(ini)
                     
                     let dateini = new Date(format(ini,"yyyy-MM-dd"))
                     let datefin = new Date(format(end,"yyyy-MM-dd"))
