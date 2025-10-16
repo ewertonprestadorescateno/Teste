@@ -2,7 +2,7 @@
 export const API_CONFIG = {
   // URL base do backend
   BASE_URL: process.env.NODE_ENV === 'production' 
-    ? 'http://catia.cateno.com.br:3001' 
+    ? 'http://catia-fraude.cateno.com.br:3001' 
     : 'http://localhost:3001', // Usando a URL do servidor mesmo em desenvolvimento
   
   // Endpoints específicos
