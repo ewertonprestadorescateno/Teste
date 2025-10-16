@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { CitiesBack, StatesBack } from "../definitions";
 import { fetchAutorize } from "@/app/services/orders/order.system.service";
-
+import { getApiUrl, API_CONFIG } from '../config';
 
 
 export async function createInvoice(formData: FormData) {
@@ -145,7 +145,7 @@ export async function updateInvoice(
         if(auth && auth.accessToken){
           // Buscar perfil do usuário para obter o username
           try {
-            const profileResponse = await axios.post('http://catia.cateno.com.br:3001/auth/profile', {}, {
+            const profileResponse = await axios.post(getApiUrl(API_CONFIG.ENDPOINTS.AUTH.PROFILE), {}, {
               headers: {
                 Authorization: `Bearer ${auth.accessToken}`,
               },
