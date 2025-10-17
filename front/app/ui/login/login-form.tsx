@@ -6,14 +6,17 @@ import { Button } from '../button';
 import { usersServices } from '@/app/services/authentication';
 import { redirect } from 'next/navigation';
 import { auth } from '@/app/services/orders/actions';
+import { useSearchParams } from 'next/navigation';
 
 export default function LoginForm() {
+  const searchParams = useSearchParams();
+  const redirectTo = searchParams.get('redirect') || '/dashboard/orders';
        
 const createAccount = async (formData: FormData) => {
     let user = formData.get("name");
     let pws = formData.get("password")
 
-    auth(user,pws) 
+    auth(user,pws, redirectTo) 
 
     }
   

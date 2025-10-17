@@ -11,7 +11,7 @@ export class LogginUseCase {
     async UpdateLoggin(id:number)  
     {     
     
-    const userLoggin  =  await this.logginRepository.findLoggin(id);
+
 
     let jsonString = id["fields"]
     let json = JSON.stringify(jsonString)
@@ -31,7 +31,7 @@ export class LogginUseCase {
    
     }) 
 //  this.scoreSystemsRepository.save(ems)
-   return  await this.logginRepository.update(Number(objectValue.id),ems)
+   //return  await this.logginRepository.update(Number(objectValue.id),ems)
 }
 
 async createLoggin(logginObject:any)  
@@ -52,14 +52,6 @@ async createLoggin(logginObject:any)
 
 //    console.log(logginObject)
 //  this.scoreSystemsRepository.save(ems)
-   return  await this.logginRepository.save(ems)
+ //  return  await this.logginRepository.save(ems)
 }
-
-async getUser(idUser:string):Promise<any> 
-{     
- let user =  await this.logginRepository.findUser(idUser);
- 
- return user;
-}
-
 }

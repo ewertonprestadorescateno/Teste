@@ -1,6 +1,7 @@
 'use cliente'
 
 import axios from "axios";
+import { getApiUrl, API_CONFIG } from '../config';
 
 export const usersServices = () => {
 
@@ -18,7 +19,7 @@ export const usersServices = () => {
 
       
     const authUser = async(username:string, password:string) =>
-            await axios.post('http://catia.cateno.com.br:3001/auth/login', {
+            await axios.post(getApiUrl(API_CONFIG.ENDPOINTS.AUTH.LOGIN), {
           username,
           password,
         })
@@ -27,7 +28,7 @@ export const usersServices = () => {
         const fetchProfile = async (token:any) => {
          
           const response =  await axios.post(
-              'http://catia.cateno.com.br:3001/auth/profile',
+              getApiUrl(API_CONFIG.ENDPOINTS.AUTH.PROFILE),
               {},
               {
                 headers: {

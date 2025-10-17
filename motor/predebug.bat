@@ -1,0 +1,6 @@
+@echo off
+set PORT=3001
+echo Finalizando processos na porta %PORT%...
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr :%PORT%') do taskkill /PID %%a /F >nul 2>&1
+echo Porta %PORT% liberada. Iniciando servidor NestJS...
+npx nest start --watch --signal SIGTERM

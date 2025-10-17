@@ -5,7 +5,7 @@ import { CitiesBack, StatesBack } from "@/app/services/definitions";
 import { filterStateCity} from "@/app/services/orders/actions";
 import { ArrowRightIcon} from '@heroicons/react/24/outline';
 import { Button } from '../../button';
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import SelectModality from "./selected-modality";
 import SelectedAge from "./selected-age";
 import SelectedCause from "./selected-cause";
@@ -27,9 +27,34 @@ export default function SelectedAll({ statesBack,citiesBack }: { citiesBack:Citi
 ) {
 
   const [cities, setCities] = useState(citiesBack) 
+  const [username, setUsername] = useState<string>('')
   const searchParams = useSearchParams();
   const { replace } = useRouter();
   const pathname = usePathname();
+
+  useEffect(() => {
+    // Acessar localStorage e cookies no cliente
+    if (typeof window !== 'undefined') {
+      // Primeiro tenta buscar do localStorage
+      const storedUsername = localStorage.getItem('username')
+      if (storedUsername) {
+        setUsername(storedUsername)
+        return
+      }
+      
+      // Se não encontrou no localStorage, tenta buscar do cookie
+      const cookies = document.cookie.split(';')
+      const usernameCookie = cookies.find(cookie => cookie.trim().startsWith('username='))
+      if (usernameCookie) {
+        const usernameValue = usernameCookie.split('=')[1]
+        if (usernameValue) {
+          setUsername(decodeURIComponent(usernameValue))
+          // Salva no localStorage também para futuras consultas
+          localStorage.setItem('username', decodeURIComponent(usernameValue))
+        }
+      }
+    }
+  }, [])
 
   const handleStateChange = async (e) => {   
     const filterStatesCities =  filterStateCity(e.target.value);    
@@ -95,7 +120,7 @@ export default function SelectedAll({ statesBack,citiesBack }: { citiesBack:Citi
           Solicitação de Segunda Via de Cartão.</h1></b>
           <br/>
           <b> <h1 className={`${lusitana.className} text-1xl`}>
-          Bem vindo {localStorage.getItem('username')}!</h1></b>
+          Bem vindo {username || 'Usuário'}!</h1></b>
           <div className="flex gap-4"> 
             <form action={createAccount}>              
             <br/>
